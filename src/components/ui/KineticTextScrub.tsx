@@ -8,24 +8,25 @@ import { getPinnedOverflow, syncPinnedOverflow } from '../../utils/scrollPan'
 gsap.registerPlugin(ScrollTrigger)
 
 interface KineticTextScrubProps {
-  text?: string
   className?: string
 }
 
 const LINES = [
-  'WE STRIP DEAD',
-  'ABSTRACTIONS OUT',
-  'OF THE DESKTOP.',
-  'WE RUN HARD',
-  'INFERENCE ON',
-  'COLD SILICON.',
-  'LATENCY IS A DEFECT.',
+  'WE GO DEEPER',
+  'WE PUSH HARDER',
+  'WE CONQUER IT',
+  'FROM SILICON',
+  'TO SOFTWARE',
+  'EVERY LAYER',
+  'MATTERS'
 ]
 
 export function KineticTextScrub({ className = '' }: KineticTextScrubProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
+  const didMountRef = useRef(false)
   const palette = usePalette()
+  const fullText = LINES.join(' ')
 
   useGSAP(
     () => {
@@ -84,7 +85,7 @@ export function KineticTextScrub({ className = '' }: KineticTextScrubProps) {
         const mid = midLayers[i]
         const primary = primaryLayers[i]
 
-        // Stage 1: Active Wave - Scale 1.15, Random ±4 deg tilt, crossfade white -> mid accent
+        // Stage 1: Active Wave - Scale 1.15, Random ±4 deg tilt, fade mid layer on top of solid white base
         tl.to(
           char,
           {
@@ -94,11 +95,14 @@ export function KineticTextScrub({ className = '' }: KineticTextScrubProps) {
             ease: 'power1.out',
           },
           startTime
+        ).fromTo(
+          mid,
+          { opacity: 0 },
+          { opacity: 1, duration: 3.5, ease: 'power1.out' },
+          startTime
         )
-          .to(base, { opacity: 0, duration: 3.5, ease: 'power1.out' }, startTime)
-          .to(mid, { opacity: 1, duration: 3.5, ease: 'power1.out' }, startTime)
 
-        // Stage 2: Settle into primary accent, scale 1, 0 deg tilt
+        // Stage 2: Settle into primary accent on top of mid layer (zero alpha dip), then clean up underlying layers
         tl.to(
           char,
           {
@@ -109,17 +113,37 @@ export function KineticTextScrub({ className = '' }: KineticTextScrubProps) {
           },
           startTime + 3.5
         )
-          .to(mid, { opacity: 0, duration: 3.5, ease: 'power1.inOut' }, startTime + 3.5)
-          .to(primary, { opacity: 1, duration: 3.5, ease: 'power1.inOut' }, startTime + 3.5)
+          .fromTo(
+            primary,
+            { opacity: 0 },
+            { opacity: 1, duration: 3.5, ease: 'power1.inOut' },
+            startTime + 3.5
+          )
+          .fromTo(
+            base,
+            { opacity: 1 },
+            { opacity: 0, duration: 1.0, ease: 'none', immediateRender: false },
+            startTime + 3.5
+          )
+          .fromTo(
+            mid,
+            { opacity: 1 },
+            { opacity: 0, duration: 0.5, ease: 'none', immediateRender: false },
+            startTime + 6.5
+          )
       })
 
       // Brief hold at 100% illumination before unpinning
       tl.to({}, { duration: 6 })
-    },
-    { scope: containerRef }
-  )
 
-  const fullText = LINES.join(' ')
+      if (didMountRef.current) {
+        ScrollTrigger.sort()
+        ScrollTrigger.refresh()
+      }
+      didMountRef.current = true
+    },
+    { scope: containerRef, dependencies: [fullText] }
+  )
 
   return (
     <section
@@ -146,7 +170,7 @@ export function KineticTextScrub({ className = '' }: KineticTextScrubProps) {
                 <span key={wordIdx} className="inline-block whitespace-nowrap mr-[0.28em]">
                   {word.split('').map((char, charIdx) => (
                     <span
-                      key={charIdx}
+                      key={`${lineIdx}-${wordIdx}-${charIdx}-${char}`}
                       className="about-char relative inline-block will-change-transform"
                       style={{
                         transformOrigin: 'center center',
@@ -156,15 +180,15 @@ export function KineticTextScrub({ className = '' }: KineticTextScrubProps) {
                       <span className="about-char-base inline-block text-white">{char}</span>
                       <span
                         aria-hidden="true"
-                        className="about-char-mid pointer-events-none absolute inset-0 inline-block"
-                        style={{ color: palette.mid, opacity: 0 }}
+                        className="about-char-mid pointer-events-none absolute inset-0 inline-block opacity-0"
+                        style={{ color: palette.mid }}
                       >
                         {char}
                       </span>
                       <span
                         aria-hidden="true"
-                        className="about-char-primary pointer-events-none absolute inset-0 inline-block"
-                        style={{ color: palette.primary, opacity: 0 }}
+                        className="about-char-primary pointer-events-none absolute inset-0 inline-block opacity-0"
+                        style={{ color: palette.primary }}
                       >
                         {char}
                       </span>
