@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useGSAP } from '@gsap/react'
 import { Icon } from '@iconify/react'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin'
-import { useGSAP } from '@gsap/react'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useEffect, useRef, useState } from 'react'
 
 gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin)
+
+const HERO_SUBTITLE = 'INTERFACE & SYSTEMS DEVELOPMENT'
 
 interface HeroSectionProps {
   ready?: boolean
@@ -156,7 +158,7 @@ export function HeroSection({ ready = true }: HeroSectionProps) {
             duration: 0.95,
             ease: 'none',
             scrambleText: {
-              text: 'LINUX RUNTIMES & EDGE COMPUTE',
+              text: HERO_SUBTITLE,
               chars: 'upperCase',
               revealDelay: 0.1,
               speed: 0.55,
@@ -409,8 +411,8 @@ export function HeroSection({ ready = true }: HeroSectionProps) {
 
             {/* Line 3: Architectural Sub-Monument */}
             <div className="hero-line-3-wrap overflow-hidden pt-3 sm:pt-5 will-change-transform">
-              <span className="hero-line-3-inner opacity-0 invisible block text-[3.6vw] sm:text-[3.8vw] lg:text-[4.2vw] font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 will-change-transform">
-                LINUX RUNTIMES & EDGE COMPUTE
+              <span className="hero-line-3-inner opacity-0 invisible block whitespace-nowrap text-[3.2vw] sm:text-[3.4vw] lg:text-[3.6vw] font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 will-change-transform">
+                {HERO_SUBTITLE}
               </span>
             </div>
           </h1>
