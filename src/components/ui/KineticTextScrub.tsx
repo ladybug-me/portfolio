@@ -2,7 +2,6 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { usePalette } from '../../theme/palettes'
 import { getPinnedOverflow, syncPinnedOverflow } from '../../utils/scrollPan'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -25,7 +24,6 @@ export function KineticTextScrub({ className = '' }: KineticTextScrubProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
   const didMountRef = useRef(false)
-  const palette = usePalette()
   const fullText = LINES.join(' ')
 
   useGSAP(
@@ -180,15 +178,13 @@ export function KineticTextScrub({ className = '' }: KineticTextScrubProps) {
                       <span className="about-char-base inline-block text-white">{char}</span>
                       <span
                         aria-hidden="true"
-                        className="about-char-mid pointer-events-none absolute inset-0 inline-block opacity-0"
-                        style={{ color: palette.mid }}
+                        className="about-char-mid kinetic-hdr-mid pointer-events-none absolute inset-0 inline-block opacity-0"
                       >
                         {char}
                       </span>
                       <span
                         aria-hidden="true"
-                        className="about-char-primary pointer-events-none absolute inset-0 inline-block opacity-0"
-                        style={{ color: palette.primary }}
+                        className="about-char-primary kinetic-hdr-primary pointer-events-none absolute inset-0 inline-block opacity-0"
                       >
                         {char}
                       </span>
