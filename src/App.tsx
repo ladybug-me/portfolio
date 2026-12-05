@@ -212,7 +212,7 @@ export function App() {
         <HeroSection ready={bootDone} />
 
         {/* Scroll-Linked Word Illumination Statement */}
-        <KineticTextScrub text="WE STRIP DEAD ABSTRACTIONS OUT OF THE DESKTOP. WE RUN HARD INFERENCE ON COLD SILICON. LATENCY IS A DEFECT." />
+        <KineticTextScrub />
 
         {/* Scroll-Drawn Circuit Pipeline */}
         <PipelineSection />

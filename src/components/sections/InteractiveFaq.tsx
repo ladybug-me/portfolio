@@ -19,25 +19,25 @@ const faqs: FaqItem[] = [
     tag: 'TARGET ROLES',
     question: 'What roles am I targeting?',
     answer:
-      'Applied AI and Cybersecurity engineering internships. Building on shipped edge vision, local LLM retrieval, and native C++/Linux systems while starting formal penetration testing coursework next semester.',
+      'Software Development Intern: Full-Stack Development | AI/ML | Systems Programming | Open-Source Engineering',
   },
-  {
-    tag: 'SECURITY & SYSTEMS',
-    question: 'How does my systems background connect to cybersecurity?',
-    answer:
-      'Hands-on Linux internals, C/C++ memory layout discipline, and local offline AI pipelines that keep inference off external clouds. Formal pentesting training begins next semester.',
-  },
+  // {
+  //   tag: 'SECURITY & SYSTEMS',
+  //   question: 'How does my systems background connect to cybersecurity?',
+  //   answer:
+  //     'Hands-on Linux internals, C/C++ memory layout discipline, and local offline AI pipelines that keep inference off external clouds. Formal pentesting training begins next semester.',
+  // },
   {
     tag: 'PROOF OF WORK',
     question: 'What is my track record of shipping real software?',
     answer:
-      "Accepted 9th ICRTAC'26 research paper on edge defect segmentation, Owner & Maintainer of Caelestia KDE, and top-15 finalist at DevSoc'26 in a 48-hour sprint.",
+      "Accepted 9th ICRTAC'26 conference paper; Owner & Maintainer of Caelestia KDE.",
   },
   {
     tag: 'AVAILABILITY',
     question: 'Where and when am I available for internships?',
     answer:
-      'Second-year B.Tech CSE student at VIT Vellore (8.83 CGPA). Available for remote internships and on-site or hybrid roles in Bengaluru and Chennai.',
+      'Available for remote internships and on-site or hybrid roles in Bengaluru and Chennai.',
   },
 ]
 
