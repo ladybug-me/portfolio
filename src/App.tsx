@@ -1,17 +1,17 @@
-import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
-import Lenis from 'lenis'
+import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useGSAP } from '@gsap/react'
+import Lenis from 'lenis'
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 
 import { HeroCanvas } from './components/canvas/HeroCanvas'
-import { CustomCursor } from './components/ui/CustomCursor'
-import { SectionNavigator } from './components/ui/SectionNavigator'
-import { PaletteSwitcher } from './components/ui/PaletteSwitcher'
-import { BootLoader } from './components/ui/BootLoader'
 import { HeroSection } from './components/sections/HeroSection'
-import { KineticTextScrub } from './components/ui/KineticTextScrub'
 import { PipelineSection } from './components/sections/PipelineSection'
+import { BootLoader } from './components/ui/BootLoader'
+import { CustomCursor } from './components/ui/CustomCursor'
+import { KineticTextScrub } from './components/ui/KineticTextScrub'
+import { PaletteSwitcher } from './components/ui/PaletteSwitcher'
+import { SectionNavigator } from './components/ui/SectionNavigator'
 
 const PetCanvas = lazy(() =>
   import('./components/canvas/PetCanvas').then((m) => ({ default: m.PetCanvas }))
@@ -196,6 +196,9 @@ export function App() {
 
       {/* Instant 3D Background Shape */}
       <HeroCanvas onReady={handleCanvasReady} />
+
+      {/* Fullscreen gradient tint: darker left → lighter right */}
+      <div className="fixed inset-0 bg-gradient-to-r from-black/100 via-black/50 to-black/0 pointer-events-none z-5" aria-hidden="true" />
 
       {/* Deferred 3D Pet Companion */}
       <Suspense fallback={null}>
