@@ -1,10 +1,10 @@
-import { useState, useRef, useEffect } from 'react'
+import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
-import { useGSAP } from '@gsap/react'
-import { MaskedText } from '../ui/MaskedText'
+import { useEffect, useRef, useState } from 'react'
 import { getPinnedOverflow, syncPinnedOverflow } from '../../utils/scrollPan'
+import { MaskedText } from '../ui/MaskedText'
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
@@ -219,7 +219,7 @@ export function InteractiveFaq() {
           </h2>
 
           <p className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-sm">
-            Key details for engineering teams on target roles, security focus, shipped work, and internship availability.
+            Key details for engineering teams on target roles, shipped work, and internship availability.
           </p>
         </div>
 
