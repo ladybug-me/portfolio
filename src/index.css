@@ -299,3 +299,10 @@
     color: color(display-p3 0.25 0.96 1);
   }
 }
+
+.boot-hdr-frame {
+  box-shadow:
+    0 0 12px rgba(var(--accent-cyan-rgb), 0.32),
+    0 0 32px rgba(var(--accent-cyan-rgb), 0.18),
+    inset 0 0 14px rgba(var(--accent-cyan-rgb), 0.12);
+}

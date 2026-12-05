@@ -101,12 +101,18 @@ export function BootLoader({ appProgress = 1, appReady = true, onComplete }: Boo
     segmentRefs.current.forEach((seg, idx) => {
       if (!seg) return
       const isLit = idx < litCount
+      const isTail = idx >= SEGMENT_COUNT - 4
       seg.style.opacity = isLit ? '1' : '0.12'
       seg.style.backgroundColor = isLit
-        ? idx >= SEGMENT_COUNT - 4
+        ? isTail
           ? active.secondary
           : active.primary
         : '#1e293b'
+      seg.style.boxShadow = isLit
+        ? isTail
+          ? `0 0 8px rgba(${active.secondaryRgb}, 0.95), 0 0 18px rgba(${active.secondaryRgb}, 0.55)`
+          : `0 0 8px rgba(${active.primaryRgb}, 0.95), 0 0 18px rgba(${active.primaryRgb}, 0.55)`
+        : 'none'
     })
 
     if (!statusTextRef.current) return
@@ -274,21 +280,21 @@ export function BootLoader({ appProgress = 1, appReady = true, onComplete }: Boo
         {/* Top Terminal Prompt + Percentage */}
         <div className="flex items-center justify-between gap-4 mb-3">
           <div className="flex items-center gap-2 text-slate-400 truncate">
-            <span className="text-cyan-400 font-bold">ladybug-me@arch</span>
+            <span className="kinetic-hdr-primary font-bold">ladybug-me@arch</span>
             <span className="text-slate-600">:</span>
             <span className="text-emerald-400">~</span>
             <span className="text-slate-500">$ ./init</span>
           </div>
           <span
             ref={percentRef}
-            className="text-cyan-300 font-bold tracking-wider tabular-nums shrink-0"
+            className="kinetic-hdr-mid font-bold tracking-wider tabular-nums shrink-0"
           >
             000%
           </span>
         </div>
 
         {/* Segmented Rectangular Progress Bar with Flickering Glitch Rectangles */}
-        <div className="boot-bar-frame relative w-full h-9 sm:h-11 border border-cyan-400/40 bg-[#0a0f18] p-1.5 flex items-stretch gap-1 overflow-hidden shadow-[0_0_25px_rgba(var(--accent-cyan-rgb),0.12)]">
+        <div className="boot-bar-frame boot-hdr-frame relative w-full h-9 sm:h-11 border border-cyan-400/50 bg-[#0a0f18] p-1.5 flex items-stretch gap-1 overflow-hidden">
           {Array.from({ length: SEGMENT_COUNT }, (_, idx) => (
             <div
               key={idx}
